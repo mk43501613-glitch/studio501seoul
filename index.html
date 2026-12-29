@@ -67,6 +67,7 @@
 
     /* 상단 로고 */
     .site-header{
+      position:relative;
       margin:0 0 52px;
     }
 
@@ -81,6 +82,40 @@
 
     .logo:hover{
       opacity:0.55;
+    }
+
+    /* 오른쪽 위: 보기 방식 전환 아이콘 */
+    .view-toggle{
+      position:absolute;
+      top:50%;
+      right:-12px;
+      padding:12px;
+      border:0;
+      background:none;
+      color:#111;
+      line-height:0;
+      cursor:pointer;
+      transform:translateY(-50%);
+    }
+
+    .view-toggle:hover{
+      opacity:0.55;
+    }
+
+    .view-toggle svg{
+      width:20px;
+      height:20px;
+      fill:currentColor;
+    }
+
+    /* 누르면 바뀔 모양을 아이콘으로 보여줌 */
+    .icon-large,
+    .view-grid .icon-grid{
+      display:none;
+    }
+
+    .view-grid .icon-large{
+      display:inline;
     }
 
     /*
@@ -217,6 +252,46 @@
       }
     }
 
+    /*
+      작게 모아보기: 같은 크기로 5열
+      (화면이 좁아지면 4열, 3열, 2열)
+    */
+    .view-grid .grid{
+      grid-template-columns:repeat(5, minmax(0, 1fr));
+    }
+
+    .view-grid .project{
+      grid-column:auto;
+      grid-row:auto;
+    }
+
+    .view-grid .project .thumb{
+      height:auto;
+      aspect-ratio:16 / 9;
+    }
+
+    @media (max-width:1200px){
+      .view-grid .grid{
+        grid-template-columns:repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width:820px){
+      .view-grid .grid{
+        grid-template-columns:repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width:520px){
+      .view-grid .grid{
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    ::view-transition-group(*){
+      animation-duration:0.45s;
+    }
+
     /* 모션 최소화 설정 사용자 */
     @media (prefers-reduced-motion:reduce){
       .thumb img{
@@ -224,6 +299,15 @@
       }
     }
   </style>
+
+  <script>
+    /* 마지막으로 고른 보기 방식을 화면이 그려지기 전에 적용 */
+    try{
+      if(localStorage.getItem("view") === "grid"){
+        document.documentElement.classList.add("view-grid");
+      }
+    }catch(error){}
+  </script>
 </head>
 
 <body>
@@ -233,6 +317,15 @@
       <a href="/about.html" class="logo">
         건축사사무소 스튜디오501
       </a>
+
+      <button type="button" class="view-toggle">
+        <svg class="icon-grid" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M1 1h4v4H1zM8 1h4v4H8zM15 1h4v4h-4zM1 8h4v4H1zM8 8h4v4H8zM15 8h4v4h-4zM1 15h4v4H1zM8 15h4v4H8zM15 15h4v4h-4z"/>
+        </svg>
+        <svg class="icon-large" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M1 1h11v11H1zM15 1h4v4h-4zM15 8h4v4h-4zM1 15h4v4H1zM8 15h11v4H8z"/>
+        </svg>
+      </button>
     </header>
 
       <main class="grid">
@@ -317,5 +410,43 @@
 
   </div>
 
+
+  <script>
+    const root = document.documentElement;
+    const toggle = document.querySelector(".view-toggle");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion:reduce)");
+
+    /* 전환할 때 사진이 각자 자리로 움직이도록 이름 부여 */
+    document.querySelectorAll(".project").forEach((project, index) => {
+      project.style.viewTransitionName = `project-${index}`;
+    });
+
+    function updateLabel(){
+      const label = root.classList.contains("view-grid")
+        ? "크게 보기"
+        : "작게 모아보기";
+      toggle.setAttribute("aria-label", label);
+      toggle.title = label;
+    }
+
+    function switchView(){
+      const isGrid = root.classList.toggle("view-grid");
+      updateLabel();
+
+      try{
+        localStorage.setItem("view", isGrid ? "grid" : "large");
+      }catch(error){}
+    }
+
+    toggle.addEventListener("click", () => {
+      if(document.startViewTransition && !reduceMotion.matches){
+        document.startViewTransition(switchView);
+      }else{
+        switchView();
+      }
+    });
+
+    updateLabel();
+  </script>
 </body>
 </html>

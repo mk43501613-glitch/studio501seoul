@@ -114,8 +114,12 @@
       transition:filter 0.4s ease;
     }
 
-    /* 덕양중 제목 */
+    /*
+      덕양중 제목: 지금은 숨김
+      다시 보이게 하려면 display:none 줄만 삭제
+    */
     .project-title{
+      display:none;
       position:absolute;
       top:50%;
       left:50%;
@@ -133,25 +137,16 @@
       text-shadow:0 1px 3px rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 0, 0, 0.5);
     }
 
-    /* 제목이 잘 읽히도록 덕양중 이미지만 조금 어둡게 */
-    .project-link .thumb img{
-      filter:grayscale(1) brightness(0.8);
-    }
-
     /* 마우스를 올리면 컬러로 */
     @media (hover:hover){
-      .project-static:hover .thumb img{
+      .project:hover .thumb img{
         filter:grayscale(0);
-      }
-
-      .project-link:hover .thumb img{
-        filter:grayscale(0) brightness(0.8);
       }
     }
 
     /* 키보드로 선택했을 때도 컬러로 */
     .project-link:focus-visible .thumb img{
-      filter:grayscale(0) brightness(0.8);
+      filter:grayscale(0);
     }
 
     /* 중간 화면: 4열 */

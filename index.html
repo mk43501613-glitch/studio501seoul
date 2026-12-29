@@ -138,6 +138,15 @@
       grid-row:3 / 5;
     }
 
+    /* 가로로 긴 사진: 2열 x 1행 */
+    .project-wide{
+      grid-column:span 2;
+    }
+
+    .project-wide .thumb img{
+      object-position:50% 61%;
+    }
+
     .project{
       display:block;
       min-width:0;
@@ -173,7 +182,8 @@
 
     /* 큰 사진은 작은 사진 두 줄 높이에 맞춤 */
     .project-large-left .thumb,
-    .project-large-right .thumb{
+    .project-large-right .thumb,
+    .project-wide .thumb{
       height:100%;
       aspect-ratio:auto;
     }
@@ -236,6 +246,8 @@
     /* 모바일: 2열, 큰 사진은 가로 전체 */
     @media (max-width:520px){
       .grid{
+        /* 빈칸이 생기면 뒤의 사진으로 메움 */
+        grid-auto-flow:dense;
         grid-template-columns:repeat(2, minmax(0, 1fr));
       }
 
@@ -249,6 +261,11 @@
       .project-large-right .thumb{
         height:auto;
         aspect-ratio:16 / 9;
+      }
+
+      .project-wide .thumb{
+        height:auto;
+        aspect-ratio:32 / 9;
       }
     }
 
@@ -392,6 +409,46 @@
             <img
               src="images/fire-safety-thumb.jpg"
               alt="한국소방안전원 온라인스튜디오"
+            >
+          </div>
+        </div>
+
+        <!-- 광주도서관: 썸네일만 표시 -->
+        <div class="project project-static">
+          <div class="thumb">
+            <img
+              src="images/gwangju-library-thumb.jpg"
+              alt="경기도교육청 광주도서관 공간재구조화"
+            >
+          </div>
+        </div>
+
+        <!-- 학교 계획안(강변): 썸네일만 표시 -->
+        <div class="project project-static">
+          <div class="thumb">
+            <img
+              src="images/school-riverside-thumb.jpg"
+              alt="학교 계획안 조감도"
+            >
+          </div>
+        </div>
+
+        <!-- 학교 계획안(모형): 썸네일만 표시 -->
+        <div class="project project-static">
+          <div class="thumb">
+            <img
+              src="images/school-model-thumb.jpg"
+              alt="학교 계획안 모형"
+            >
+          </div>
+        </div>
+
+        <!-- 학교 계획안(중정), 가로로 길게: 썸네일만 표시 -->
+        <div class="project project-static project-wide">
+          <div class="thumb">
+            <img
+              src="images/school-courtyard-thumb.jpg"
+              alt="학교 계획안 조감도"
             >
           </div>
         </div>

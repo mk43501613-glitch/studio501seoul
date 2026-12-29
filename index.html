@@ -103,9 +103,10 @@
       width:100%;
       height:100%;
       object-fit:cover;
-      transition:
-        filter 0.35s ease,
-        transform 0.35s ease;
+
+      /* 평소에는 흑백 */
+      filter:grayscale(1);
+      transition:filter 0.4s ease;
     }
 
     /* 덕양중 제목 */
@@ -124,23 +125,28 @@
       line-height:1.4;
       letter-spacing:0.02em;
       text-align:center;
-      text-shadow:0 2px 10px rgba(0, 0, 0, 0.45);
-
-      opacity:0;
-      transition:opacity 0.25s ease;
+      text-shadow:0 1px 3px rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 0, 0, 0.5);
     }
 
-    /*
-      클릭 가능한 덕양중에만
-      마우스 오버 효과 적용
-    */
-    .project-link:hover .thumb img{
-      filter:blur(3px) brightness(0.9);
-      transform:scale(1.03);
+    /* 제목이 잘 읽히도록 덕양중 이미지만 조금 어둡게 */
+    .project-link .thumb img{
+      filter:grayscale(1) brightness(0.8);
     }
 
-    .project-link:hover .project-title{
-      opacity:1;
+    /* 마우스를 올리면 컬러로 */
+    @media (hover:hover){
+      .project-static:hover .thumb img{
+        filter:grayscale(0);
+      }
+
+      .project-link:hover .thumb img{
+        filter:grayscale(0) brightness(0.8);
+      }
+    }
+
+    /* 키보드로 선택했을 때도 컬러로 */
+    .project-link:focus-visible .thumb img{
+      filter:grayscale(0) brightness(0.8);
     }
 
     /* 중간 화면: 4열 */
@@ -178,20 +184,9 @@
       }
     }
 
-    /*
-      터치 기기에서는 덕양중 제목을
-      이미지 위에 항상 표시
-    */
-    @media (hover:none){
-      .project-link .project-title{
-        opacity:1;
-      }
-    }
-
     /* 모션 최소화 설정 사용자 */
     @media (prefers-reduced-motion:reduce){
-      .thumb img,
-      .project-title{
+      .thumb img{
         transition:none;
       }
     }

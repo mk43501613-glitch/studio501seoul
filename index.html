@@ -42,14 +42,19 @@
       color:#111;
     }
 
+    /* 스크롤바 유무에 따라 좌우로 흔들리지 않게 함 */
+    html{
+      scrollbar-gutter:stable;
+    }
+
     /*
-      About 페이지와 동일한 위치
-      왼쪽 40px / 위쪽 44px
+      세 페이지 공통 기준선
+      최대 폭 1460px, 화면 중앙 정렬
     */
     .container{
       width:calc(100% - 80px);
       max-width:1460px;
-      margin:44px 0 80px 40px;
+      margin:44px auto 80px;
       padding:0;
     }
 

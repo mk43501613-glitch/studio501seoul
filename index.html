@@ -180,6 +180,12 @@
       transition:filter 0.4s ease;
     }
 
+    /* 마우스를 올리면 겹쳐 나타나는 두 번째 사진 */
+    .thumb .hover-image{
+      opacity:0;
+      transition:opacity 0.4s ease, filter 0.4s ease;
+    }
+
     /* 큰 사진은 작은 사진 두 줄 높이에 맞춤 */
     .project-large-left .thumb,
     .project-large-right .thumb,
@@ -215,6 +221,10 @@
     @media (hover:hover){
       .project:hover .thumb img{
         filter:grayscale(0);
+      }
+
+      .project:hover .thumb .hover-image{
+        opacity:1;
       }
     }
 
@@ -311,7 +321,8 @@
 
     /* 모션 최소화 설정 사용자 */
     @media (prefers-reduced-motion:reduce){
-      .thumb img{
+      .thumb img,
+      .thumb .hover-image{
         transition:none;
       }
     }
@@ -439,6 +450,11 @@
             <img
               src="images/seji-middle-thumb.jpg"
               alt="세지중학교(전남 나주) 본관동 개축 계획안 모형"
+            >
+            <img
+              class="hover-image"
+              src="images/seji-middle-hover.jpg"
+              alt=""
             >
           </div>
         </div>
